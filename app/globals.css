@@ -2,6 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
+/* If you are using BlockNote / Tiptap */
+.bn-editor, .ProseMirror {
+  background-color: transparent !important;
+}
+
+/* Sometimes the editor is wrapped in another container */
+.bn-container[data-theme="dark"] {
+    background-color: #1F1F1F !important;
+}
+
 html,
 body,
 :root {

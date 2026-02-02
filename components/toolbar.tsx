@@ -96,7 +96,7 @@ export const Toolbar = ({
             )}
             {!!initialData.icon && preview && (
                 <p className="text-6xl pt-6">
-                    (initialData.icon)
+                    {initialData.icon}
                 </p>
             )}
             <div className="opacity-0 group-hover:opacity-100 flex items-center gap-x-1 py-4">

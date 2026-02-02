@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { DropdownMenu,DropdownMenuSeparator,DropdownMenuTrigger,DropdownMenuContent,DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { useUser } from "@clerk/clerk-react";
+import DocumentId from "../(routes)/documents/[documentId]/page";
 
 
 interface ItemProps {
@@ -48,7 +49,8 @@ export const Item = ({
     ) => {
         event.stopPropagation();
         if(!id) return;
-        const promise = archive({id});
+        const promise = archive({id})
+            .then(()=>router.push(`/documents`))
 
         toast.promise(promise,{
             loading: "Moving to trash...",
@@ -76,7 +78,7 @@ export const Item = ({
                 if (!expanded){
                     onExpand?.();
                 }
-                // router.push(`/document/${documentId}`);
+                router.push(`/documents/${documentId}`);
             });
             toast.promise(promise,{
                 loading: "Creating a new note...",
@@ -114,7 +116,7 @@ export const Item = ({
                 </div>
             ) : (
                 <Icon 
-                    className="shrink-0 h-[18px] mr-2 text-muted-foreground"
+                    className="shrink-0 w-[18px] h-[18px] mr-2 text-muted-foreground"
                 />
             )}
 
