@@ -4,13 +4,7 @@ const nextConfig = {
         domains: [
             "files.edgestore.dev"
         ]
-    },
-    webpack: (config) => {
-        config.externals.push({
-        '@edgestore/react': '@edgestore/react',
-        });
-        return config;
-    },
+    }
 
 }
 
